@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI English Learning Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>AI English Learning Assistant</h1>
+            <p>Improve your English with artificial intelligence.</p>
+        </header>
+
+        <form method="POST">
+
+            <label for="mode">Choose a learning mode:</label>
+
+            <select name="mode" id="mode">
+                <option value="grammar">Grammar Correction</option>
+                <option value="vocabulary">Vocabulary Builder</option>
+                <option value="ielts">IELTS Speaking Practice</option>
+            </select>
+
+            <label for="user_text">Enter your text:</label>
+
+            <textarea
+                name="user_text"
+                id="user_text"
+                placeholder="Write your English text here..."
+                required></textarea>
+
+            <button type="submit">
+                Generate AI Response
+            </button>
+
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>AI Response</h2>
+            <div class="ai-content">{{ result | safe }}</div>
+        </div>
+        {% endif %}
+
+        <footer>
+            AI English Learning Assistant | APL Project
+        </footer>
+
+    </div>
+
+</body>
+</html>
